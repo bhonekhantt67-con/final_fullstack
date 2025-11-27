@@ -82,26 +82,84 @@ export default function ProductDetailPage() {
           <p><strong>Description:</strong></p>
           <p>{product.description}</p>
           <p><strong>Added by:</strong> {product.created_by_name}</p>
-          
+
+   
+
+          {/* Add to Cart and Buy Now Buttons */}
           <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
-            <Link href="/products" style={{ padding: "8px 16px", background: "#666", color: "white", textDecoration: "none" }}>
+            <button
+              style={{
+                padding: "10px 20px",
+                backgroundColor: "#00aaff",
+                color: "white",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                fontSize: "16px",
+                flex: 1,
+              }}
+            >
+              Add to Cart
+            </button>
+            <button
+              style={{
+                padding: "10px 20px",
+                backgroundColor: "#ff5722",
+                color: "white",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+                fontSize: "16px",
+                flex: 1,
+              }}
+            >
+              Buy Now
+            </button>
+          </div>
+                 <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
+            <Link
+              href="/products"
+              style={{
+                padding: "8px 16px",
+                background: "#666",
+                color: "white",
+                textDecoration: "none",
+                borderRadius: "4px",
+              }}
+            >
               Back to Products
             </Link>
             {isAdmin() && (
               <>
-                <Link href={`/products/${id}/edit`} style={{ padding: "8px 16px", background: "#ffaa00", color: "white", textDecoration: "none" }}>
+                <Link
+                  href={`/products/${id}/edit`}
+                  style={{
+                    padding: "8px 16px",
+                    background: "#ffaa00",
+                    color: "white",
+                    textDecoration: "none",
+                    borderRadius: "4px",
+                  }}
+                >
                   Edit
                 </Link>
                 <button
                   onClick={onDelete}
                   disabled={deleting}
-                  style={{ padding: "8px 16px", background: "#ff4444", color: "white", border: "none" }}
+                  style={{
+                    padding: "8px 16px",
+                    background: "#ff4444",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "4px",
+                  }}
                 >
                   {deleting ? "Deleting..." : "Delete"}
                 </button>
               </>
             )}
           </div>
+
           {error && <div style={{ color: "crimson", marginTop: 12 }}>{error}</div>}
         </div>
       </div>

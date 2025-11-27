@@ -1,8 +1,8 @@
 "use client";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext"; // Import useAuth hook for user state
 
 export function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, logout } = useAuth(); // Get user data and logout function from context
 
   return (
     <nav className="navbar">
@@ -19,20 +19,25 @@ export function Navbar() {
               </a>
             </div>
           </div>
+
           <div className="flex items-center gap-4">
-            {!user ? (
-              <div className="flex gap-4">
-                <a href="/login" className="btn-secondary text-sm px-4 py-2">Login</a>
-                <a href="/register" className="btn-primary text-sm px-4 py-2">Register</a>
-              </div>
-            ) : (
+            {/* Show user info and actions only if the user is logged in */}
+            {user ? (
               <div className="flex items-center gap-4">
+                {/* Display user welcome message */}
                 <span className="text-sm text-muted hidden sm:block">Welcome, {user.name}</span>
+
+                {/* Show Add Product button only for admin users */}
                 {user.role === 'admin' && (
                   <a href="/products/new" className="btn-primary text-sm px-4 py-2">Add Product</a>
                 )}
+
+                {/* Logout button */}
                 <button onClick={logout} className="btn-secondary text-sm px-4 py-2">Logout</button>
               </div>
+            ) : (
+              // No buttons shown for logged-out users - completely empty
+              null
             )}
           </div>
         </div>
